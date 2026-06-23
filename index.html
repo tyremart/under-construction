@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyremart | Under Construction</title>
+  <meta name="description"
+    content="Tyremart Nigeria is currently undergoing maintenance. Our brand new digital experience is coming soon. Stay tuned!">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0c0d0e;
+      --bg-card: rgba(22, 24, 28, 0.65);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --yellow: #FFE500;
+      --yellow-hover: #E6CE00;
+      --yellow-glow: rgba(255, 229, 0, 0.25);
+      --text-main: #FFFFFF;
+      --text-muted: #9CA3AF;
+      --text-dark: #111827;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Ambient Background Effects */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 10% 20%, rgba(22, 24, 28, 1) 0%, rgba(12, 13, 14, 1) 90%);
+      overflow: hidden;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 229, 0, 0.04) 0%, rgba(255, 229, 0, 0) 70%);
+      border-radius: 50%;
+      top: -10%;
+      right: -10%;
+      z-index: -1;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      bottom: -10%;
+      left: -10%;
+      z-index: -1;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    /* Tire Track Background Graphic */
+    .bg-tread-pattern {
+      position: fixed;
+      bottom: -150px;
+      right: -150px;
+      width: 600px;
+      height: 600px;
+      opacity: 0.07;
+      transform: rotate(-35deg);
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.05));
+    }
+
+    /* Header Styling */
+    header {
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+    }
+
+    /* SVG Tyremart Logo Reconstruction */
+    .logo-svg {
+      width: 320px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 1.5rem 4rem 1.5rem;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Hero section */
+    .hero-section {
+      max-width: 750px;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 229, 0, 0.1);
+      border: 1px solid rgba(255, 229, 0, 0.25);
+      color: var(--yellow);
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(255, 229, 0, 0.05);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span.outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+    }
+
+    h1 span.highlight {
+      color: var(--yellow);
+      position: relative;
+    }
+
+    h1 span.highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--yellow-glow);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    .lead-text {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.6;
+    }
+
+    /* Glassmorphism Card for interactive options */
+    .content-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+    }
+
+    /* Countdown Timer */
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .countdown-item {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.25rem 0;
+      border-radius: 16px;
+      width: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .countdown-val {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1.2;
+    }
+
+    .countdown-lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    /* Notification Form */
+    .form-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.2);
+      transition: var(--transition-smooth);
+      padding: 4px;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--yellow);
+      box-shadow: 0 0 15px var(--yellow-glow);
+    }
+
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0.8rem 1.2rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .input-group input::placeholder {
+      color: #6B7280;
+    }
+
+    .input-group button {
+      background: var(--yellow);
+      color: var(--text-dark);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .input-group button:hover {
+      background: var(--yellow-hover);
+      transform: translateX(2px);
+    }
+
+    /* Success Message State */
+    .success-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 0;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 229, 0, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--yellow);
+      border: 1px solid rgba(255, 229, 0, 0.3);
+    }
+
+    .success-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck 0.6s ease forwards 0.2s;
+    }
+
+    @keyframes drawCheck {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Services Quick List */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 229, 0, 0.15);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.25rem;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Footer Styling */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-color);
+      width: 100%;
+      background: rgba(8, 9, 10, 0.8);
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .contact-item:hover {
+      color: var(--yellow);
+    }
+
+    .contact-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--yellow);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: var(--yellow);
+      color: var(--text-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 229, 0, 0.2);
+    }
+
+    .social-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: #4B5563;
+      margin-top: 0.5rem;
+    }
+
+    .copyright a {
+      color: var(--yellow);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .copyright a:hover {
+      text-decoration: underline;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      .countdown-container {
+        gap: 0.75rem;
+      }
+
+      .countdown-item {
+        width: 70px;
+        padding: 1rem 0;
+      }
+
+      .countdown-val {
+        font-size: 1.75rem;
+      }
+
+      .content-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .contact-details {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ambient-bg">
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Diagonal Tire Tread Background Path -->
+    <svg class="bg-tread-pattern" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="tread" width="10" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <!-- Left tread blocks -->
+          <path d="M 1 2 L 4 2 L 6 8 L 3 8 Z" fill="#ffffff" />
+          <path d="M 1 12 L 4 12 L 6 18 L 3 18 Z" fill="#ffffff" />
+          <!-- Right tread blocks -->
+          <path d="M 9 2 L 6 2 L 4 8 L 7 8 Z" fill="#ffffff" />
+          <path d="M 9 12 L 6 12 L 4 18 L 7 18 Z" fill="#ffffff" />
+          <!-- Center groove -->
+          <rect x="4.5" y="0" width="1" height="20" fill="transparent" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#tread)" />
+    </svg>
+  </div>
+
+  <header>
+    <a href="#" class="logo-container">
+      <div class="logo-wrapper">
+        <!-- High-fidelity SVG of the Tyremart logo matching user image -->
+        <svg class="logo-svg" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tire Tread background running diagonally -->
+          <g transform="translate(180, 0) rotate(22)">
+            <!-- Dynamic tyre track graphic inside logo -->
+            <path d="M-10,0 h20 v220 h-20 z" fill="none" />
+            <g fill="rgba(255, 255, 255, 0.08)">
+              <!-- Left side tracks -->
+              <path d="M -25,10 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,40 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,70 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,100 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,130 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,160 l 18,12 l -4,6 l -18,-12 z" />
+              <path d="M -25,190 l 18,12 l -4,6 l -18,-12 z" />
+
+              <!-- Right side tracks -->
+              <path d="M 25,18 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,48 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,78 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,108 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,138 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,168 l -18,12 l 4,6 l 18,-12 z" />
+              <path d="M 25,198 l -18,12 l 4,6 l 18,-12 z" />
+            </g>
+          </g>
+
+          <!-- Tire Tread (Black and White contrasting background element, skewed to resemble user's logo image) -->
+          <g transform="translate(250, 100) skewX(-20) rotate(-25) scale(0.95)">
+            <!-- Solid tire print -->
+            <g fill="#FFFFFF" opacity="0.95">
+              <!-- Left chevron treads -->
+              <path d="M-55,-120 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,-80 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,-40 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,0 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,40 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,80 l22,25 l-8,8 l-22,-25 z" />
+              <path d="M-55,120 l22,25 l-8,8 l-22,-25 z" />
+
+              <!-- Right chevron treads -->
+              <path d="M25,-105 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,-65 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,-25 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,15 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,55 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,95 l-22,25 l8,8 l22,-25 z" />
+              <path d="M25,135 l-22,25 l8,8 l22,-25 z" />
+            </g>
+          </g>
+
+          <!-- Logo Text "TYRE" and "MART" in italicized bold -->
+          <!-- We use white for "TYRE" on dark mode and Yellow for "MART" to give a highly premium contrast -->
+          <g transform="translate(20, 130) skewX(-14)">
+            <text x="0" y="0" font-family="'Outfit', sans-serif" font-size="76" font-weight="900" fill="#FFFFFF"
+              letter-spacing="-2">TYRE</text>
+            <text x="212" y="0" font-family="'Outfit', sans-serif" font-size="76" font-weight="900" fill="#FFE500"
+              letter-spacing="-2">MART</text>
+          </g>
+
+          <!-- Tagline "...we know tyres" -->
+          <text x="315" y="162" font-family="'Inter', sans-serif" font-size="19" font-weight="500" font-style="italic"
+            fill="#9CA3AF" letter-spacing="-0.5">...we know tyres</text>
+        </svg>
+      </div>
+    </a>
+  </header>
+
+  <main>
+    <div class="hero-section">
+      <div class="badge">Digital Upgrade In Progress</div>
+      <h1>This Site is <span class="outline">Under</span> <span class="highlight">Construction</span></h1>
+      <p class="lead-text">We are revamping our online store to bring you a faster, smarter, and more convenient way to
+        manage your tyres and automotive needs.</p>
+    </div>
+
+    <div class="content-card">
+
+
+
+      <!-- Success Panel -->
+      <div class="success-container" id="success-panel">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="form-title">You're On The List!</h2>
+        <p class="form-desc" style="margin-bottom: 0;">Thank you for subscribing. We will notify you at <span
+            id="subscribed-email-display" style="color: var(--yellow); font-weight: 600;">your email</span> as soon as
+          we launch.</p>
+      </div>
+    </div>
+
+    <!-- Quick Services Overview to build anticipation -->
+    <h2
+      style="font-family: var(--font-heading); font-size: 1.75rem; margin-bottom: 2rem; font-weight: 800; letter-spacing: -0.01em;">
+      What to Expect From the New Tyremart</h2>
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <!-- Custom Tyre/Wheel Icon -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v7M12 15v7M2 12h7M15 12h7"></path>
+            <path d="m5.8 5.8 4.9 4.9M13.3 13.3l4.9 4.9M18.2 5.8l-4.9 4.9M10.7 13.3l-4.9 4.9"></path>
+          </svg>
+        </div>
+        <h3>Premium Tyre Catalog</h3>
+        <p>Browse & compare top global tyre brands tailored for passenger cars, SUVs, and commercial trucks.</p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <!-- Calendar/Booking Icon -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+        </div>
+        <h3>Fitment Booking</h3>
+        <p>Book wheel alignment, balancing, and fitment appointments at your nearest Tyremart service center online.</p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <!-- Support/Advice Icon -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+            </path>
+          </svg>
+        </div>
+        <h3>Expert Consultation</h3>
+        <p>Connect with our expert mechanics to receive recommendations on the best tread patterns and compounds for
+          your driving conditions.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <!-- Contact details -->
+      <div class="contact-details">
+        <a href="tel:+234800TYREMART" class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+          <span> 0817-0397272</span>
+        </a>
+        <a href="mailto:info@tyremart.ng" class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>info@tyremart.ng</span>
+        </a>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Lagos, Nigeria</span>
+        </div>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="social-links">
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Twitter">
+          <!-- X Logo (modern SVG path) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" opacity="0.8"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Legal footer -->
+      <div class="copyright">
+        &copy; <span id="year">2026</span> Tyremart. All rights reserved. | <a href="https://www.tyremart.ng"
+          target="_blank">www.tyremart.ng</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Automatically set current year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Set countdown target date (e.g., 30 days from today)
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 30);
+    targetDate.setHours(targetDate.getHours() + 4); // add some offset so it looks organic
+
+    function updateCountdown() {
+      const now = new Date();
+      const difference = targetDate.getTime() - now.getTime();
+
+      if (difference <= 0) {
+        document.getElementById('countdown').innerHTML = `<span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--yellow);">LAUNCHING NOW!</span>`;
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      // Pad with leading zeros
+      document.getElementById('days').innerText = String(days).padStart(2, '0');
+      document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+    }
+
+    // Initialize and run countdown
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Form submission simulation
+    function handleNotifySubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('subscriber-email');
+      const email = emailInput.value.trim();
+
+      if (!email) return;
+
+      // Update success panel UI
+      document.getElementById('subscribed-email-display').innerText = email;
+
+      // Animate transition between form and success state
+      const formWrapper = document.getElementById('subscription-wrapper');
+      const successPanel = document.getElementById('success-panel');
+
+      formWrapper.style.transition = 'opacity 0.4s ease';
+      formWrapper.style.opacity = '0';
+
+      setTimeout(() => {
+        formWrapper.style.display = 'none';
+        successPanel.style.display = 'flex';
+      }, 400);
+
+      // In real-world, email would be submitted to a service worker or backend API here
+      console.log(`Subscribed email: ${email}`);
+    }
+  </script>
+</body>
+
+</html>
