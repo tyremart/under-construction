@@ -126,11 +126,13 @@
       padding: 10px 20px;
     }
 
-    /* SVG Tyremart Logo Reconstruction */
-    .logo-svg {
-      width: 320px;
+    .logo-img {
+      width: 220px;
       height: auto;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+      border-radius: 12px;
+      padding: 12px 20px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     /* Main Content Container */
@@ -608,70 +610,7 @@
   <header>
     <a href="#" class="logo-container">
       <div class="logo-wrapper">
-        <!-- High-fidelity SVG of the Tyremart logo matching user image -->
-        <svg class="logo-svg" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg">
-          <!-- Tire Tread background running diagonally -->
-          <g transform="translate(180, 0) rotate(22)">
-            <!-- Dynamic tyre track graphic inside logo -->
-            <path d="M-10,0 h20 v220 h-20 z" fill="none" />
-            <g fill="rgba(255, 255, 255, 0.08)">
-              <!-- Left side tracks -->
-              <path d="M -25,10 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,40 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,70 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,100 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,130 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,160 l 18,12 l -4,6 l -18,-12 z" />
-              <path d="M -25,190 l 18,12 l -4,6 l -18,-12 z" />
-
-              <!-- Right side tracks -->
-              <path d="M 25,18 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,48 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,78 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,108 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,138 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,168 l -18,12 l 4,6 l 18,-12 z" />
-              <path d="M 25,198 l -18,12 l 4,6 l 18,-12 z" />
-            </g>
-          </g>
-
-          <!-- Tire Tread (Black and White contrasting background element, skewed to resemble user's logo image) -->
-          <g transform="translate(250, 100) skewX(-20) rotate(-25) scale(0.95)">
-            <!-- Solid tire print -->
-            <g fill="#FFFFFF" opacity="0.95">
-              <!-- Left chevron treads -->
-              <path d="M-55,-120 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,-80 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,-40 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,0 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,40 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,80 l22,25 l-8,8 l-22,-25 z" />
-              <path d="M-55,120 l22,25 l-8,8 l-22,-25 z" />
-
-              <!-- Right chevron treads -->
-              <path d="M25,-105 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,-65 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,-25 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,15 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,55 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,95 l-22,25 l8,8 l22,-25 z" />
-              <path d="M25,135 l-22,25 l8,8 l22,-25 z" />
-            </g>
-          </g>
-
-          <!-- Logo Text "TYRE" and "MART" in italicized bold -->
-          <!-- We use white for "TYRE" on dark mode and Yellow for "MART" to give a highly premium contrast -->
-          <g transform="translate(20, 130) skewX(-14)">
-            <text x="0" y="0" font-family="'Outfit', sans-serif" font-size="76" font-weight="900" fill="#FFFFFF"
-              letter-spacing="-2">TYRE</text>
-            <text x="212" y="0" font-family="'Outfit', sans-serif" font-size="76" font-weight="900" fill="#FFE500"
-              letter-spacing="-2">MART</text>
-          </g>
-
-          <!-- Tagline "...we know tyres" -->
-          <text x="315" y="162" font-family="'Inter', sans-serif" font-size="19" font-weight="500" font-style="italic"
-            fill="#9CA3AF" letter-spacing="-0.5">...we know tyres</text>
-        </svg>
+        <img src="tyremart.png" alt="Tyremart Logo" class="logo-img">
       </div>
     </a>
   </header>
